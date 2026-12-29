@@ -5,7 +5,8 @@ let config: Config = {
   defaultHost: '',
   extend: {},
   mount: render,
-  changeRoute: (path: string) => window.history.replaceState(null, '', path),
+  changeRoute: (path, historyState) =>
+    window.history.replaceState(historyState ?? null, '', path),
 }
 
 function configure(newConfig: Partial<Config>) {

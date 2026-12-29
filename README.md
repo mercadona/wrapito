@@ -262,17 +262,18 @@ wrap(MyComponent)
   .mount()
 ```
 
-By default it will use the native javascript history API, but you can provide a method to be called for change the app
-route with [`changeRoute`](#changeRoute):
+You can pass an optional state object to `atPath`. By default, Wrapito stores it in `window.history.state`.
+If you configure `changeRoute`, Wrapito passes the state as a second argument when provided.
 
 ```js
-import { configure } from 'wrapito'
+import { configure, wrap } from 'wrapito'
 import { history } from 'app.js'
 
 configure({
-  ..configuration,
-  changeRoute: (route) => history.push(route)
+  changeRoute: (route, state) => history.push(route, state)
 })
+
+wrap(MyComponent).atPath('/details', { title: 'Details' }).mount()
 ```
 
 #### withProps
