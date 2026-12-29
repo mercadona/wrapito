@@ -138,7 +138,7 @@ export interface Config<
   defaultHost: string
   mount: Mount
   extend: Extensions<UserInteraction>
-  changeRoute: (path: string) => void
+  changeRoute: (path: string, historyState?: object) => void
   history?: BrowserHistory
   portal?: string
   portals?: string[]

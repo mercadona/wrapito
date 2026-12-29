@@ -4,6 +4,7 @@ import { mockNetwork, setupLateRequestWarning } from './mockNetwork'
 import { getConfig } from './config'
 import { updateOptions, getOptions } from './options'
 import type {
+  Config,
   Response,
   StreamChunk,
   StreamingNetworkConfig,
@@ -212,7 +213,7 @@ const setupRoute = (
   path: string,
   historyState: object | undefined,
   history: BrowserHistory | undefined,
-  changeRoute: (path: string) => void,
+  changeRoute: Config['changeRoute'],
 ) => {
   if (!hasPath) return
 
@@ -227,7 +228,9 @@ const setupRoute = (
     return
   }
 
-  changeRoute(path)
+  if (historyState === undefined) return changeRoute(path)
+
+  changeRoute(path, historyState)
 }
 
 const getMount = () => {

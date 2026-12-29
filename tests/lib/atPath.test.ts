@@ -32,6 +32,30 @@ it('should render an app without routing with specific url', () => {
   expect(window.location.href).toBe('http://localhost:3000/?query=query')
 })
 
+it('should store location state in the native history by default', () => {
+  const state = { title: 'Native history' }
+  wrap(MyComponent).atPath('/details', state).mount()
+
+  expect(window.history.state).toEqual(state)
+})
+
+it('should call changeRoute with only the path when no state is provided', () => {
+  const changeRoute = vi.fn()
+  configure({ changeRoute })
+  wrap(MyComponent).atPath('/details').mount()
+
+  expect(changeRoute).toHaveBeenCalledWith('/details')
+})
+
+it('should pass location state through changeRoute to the router', async () => {
+  configure({ changeRoute: (path, state) => history.push(path, state) })
+  wrap(MyAppWithRouting)
+    .atPath('/page-using-location-state', { title: 'Route state' })
+    .mount()
+
+  expect(await screen.findByText('Route state')).toBeInTheDocument()
+})
+
 it('should render an app with routing given an specific path using changeRoute', () => {
   const functionCalledByHomeRoute = vi.spyOn(myFakeModule, 'myFakeFunction')
   configure({ changeRoute: history.push })
